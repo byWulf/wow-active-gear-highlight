@@ -13,6 +13,7 @@ local L = {
     EMPTY_SLOT = "(empty)",
     UNKNOWN_ITEM = "Item %d",
     MISSING_SUFFIX = "(not in your bags)",
+    OTHER_COPY_SUFFIX = "(another one, e.g. with a different enchant)",
     -- slot: equipped item instead of the set's item
     DIFF_LINE = "%s: %s instead of %s",
 
@@ -110,6 +111,7 @@ locales.deDE = {
     EMPTY_SLOT = "(leer)",
     UNKNOWN_ITEM = "Gegenstand %d",
     MISSING_SUFFIX = "(nicht in deinen Taschen)",
+    OTHER_COPY_SUFFIX = "(ein anderes Exemplar, z. B. mit anderer Verzauberung)",
     DIFF_LINE = "%s: %s statt %s",
 
     MSG_SAVED = "Deine aktuelle Ausrüstung wurde unter %s gespeichert.",
@@ -199,6 +201,7 @@ locales.frFR = {
     EMPTY_SLOT = "(vide)",
     UNKNOWN_ITEM = "Objet %d",
     MISSING_SUFFIX = "(absent de vos sacs)",
+    OTHER_COPY_SUFFIX = "(un autre exemplaire, par exemple avec un autre enchantement)",
     DIFF_LINE = "%s : %s au lieu de %s",
 
     MSG_SAVED = "Votre équipement actuel a été enregistré dans %s.",
@@ -288,6 +291,7 @@ locales.esES = {
     EMPTY_SLOT = "(vacío)",
     UNKNOWN_ITEM = "Objeto %d",
     MISSING_SUFFIX = "(no está en tus bolsas)",
+    OTHER_COPY_SUFFIX = "(otro ejemplar, por ejemplo con otro encantamiento)",
     DIFF_LINE = "%s: %s en lugar de %s",
 
     MSG_SAVED = "Tu equipo actual se ha guardado en %s.",
@@ -399,6 +403,7 @@ locales.ptBR = {
     EMPTY_SLOT = "(vazio)",
     UNKNOWN_ITEM = "Item %d",
     MISSING_SUFFIX = "(não está nas suas bolsas)",
+    OTHER_COPY_SUFFIX = "(outro exemplar, por exemplo com outro encantamento)",
     DIFF_LINE = "%s: %s em vez de %s",
 
     MSG_SAVED = "Seu equipamento atual foi salvo em %s.",
@@ -488,6 +493,7 @@ locales.ruRU = {
     EMPTY_SLOT = "(пусто)",
     UNKNOWN_ITEM = "Предмет %d",
     MISSING_SUFFIX = "(нет в сумках)",
+    OTHER_COPY_SUFFIX = "(другой экземпляр, например с другими чарами)",
     DIFF_LINE = "%s: %s вместо %s",
 
     MSG_SAVED = "Текущая экипировка сохранена в комплект %s.",
@@ -577,6 +583,7 @@ locales.koKR = {
     EMPTY_SLOT = "(비어 있음)",
     UNKNOWN_ITEM = "아이템 %d",
     MISSING_SUFFIX = "(가방에 없음)",
+    OTHER_COPY_SUFFIX = "(다른 개체, 예: 다른 마법부여)",
     -- slot: equipped item (set: the set's item)
     DIFF_LINE = "%s: %s (세트: %s)",
 
@@ -667,6 +674,7 @@ locales.zhCN = {
     EMPTY_SLOT = "（空）",
     UNKNOWN_ITEM = "物品 %d",
     MISSING_SUFFIX = "（不在背包中）",
+    OTHER_COPY_SUFFIX = "（另一件，例如附魔不同）",
     DIFF_LINE = "%s：%s，而不是 %s",
 
     MSG_SAVED = "已将当前装备保存到%s。",
@@ -756,6 +764,7 @@ locales.zhTW = {
     EMPTY_SLOT = "（空）",
     UNKNOWN_ITEM = "物品 %d",
     MISSING_SUFFIX = "（不在背包中）",
+    OTHER_COPY_SUFFIX = "（另一件，例如附魔不同）",
     DIFF_LINE = "%s：%s，而非 %s",
 
     MSG_SAVED = "已將目前的裝備儲存到%s。",

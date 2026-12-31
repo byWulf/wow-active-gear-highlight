@@ -26,6 +26,8 @@ ns.DEFAULTS = {
 local LOC_MISSING = EQUIPMENT_SET_ITEM_MISSING or -1
 local LOC_EMPTY = EQUIPMENT_SET_EMPTY_SLOT or 0
 local LOC_IGNORED = EQUIPMENT_SET_IGNORED_SLOT or 1
+-- The location of an equipped item is this flag plus its inventory slot.
+local LOC_PLAYER = ITEM_INVENTORY_LOCATION_PLAYER or 0x100000
 
 -- Compared slots: head (1) to tabard (19). The ammo slot is left out, its stack runs out while you play.
 local FIRST_SLOT, LAST_SLOT = 1, 19
@@ -112,6 +114,8 @@ end
 -- The slots in which your equipped gear differs from the set, and the number of slots the set cares about.
 -- Each entry: slot, want (the set's item ID or nil for an empty slot), have (equipped item ID or nil),
 -- missing (the set's item is neither equipped nor in your bags).
+-- A set stores the exact item, not just its ID: when you own the same item twice (e.g. with different enchants), want
+-- and have can be equal, and only the location tells that the equipped one isn't the set's.
 function ns.Diff(setID)
     local diff, compared = {}, 0
     if not ns.SetExists(setID) then
@@ -129,7 +133,8 @@ function ns.Diff(setID)
                 want = nil
             end
             local have = GetInventoryItemID("player", slot)
-            if want ~= have then
+            local otherCopy = want and want == have and location and location ~= LOC_PLAYER + slot
+            if want ~= have or otherCopy then
                 diff[#diff + 1] = { slot = slot, want = want, have = have, missing = (location == LOC_MISSING) }
             end
         end
@@ -324,6 +329,8 @@ function ns.DiffLine(entry)
     local want = ItemText(entry.want)
     if entry.missing then
         want = want .. " |cffff4040" .. L.MISSING_SUFFIX .. "|r"
+    elseif entry.want and entry.want == entry.have then
+        want = want .. " |cff808080" .. L.OTHER_COPY_SUFFIX .. "|r"
     end
     return L.DIFF_LINE:format(ns.SlotName(entry.slot), have, want)
 end
