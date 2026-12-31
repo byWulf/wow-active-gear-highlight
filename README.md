@@ -9,7 +9,7 @@ A World of Warcraft addon that turns each equipment set into one smart action bu
 - **Drag from the Equipment Manager:** dragging a set out of the character window gives you its macro
 - **"Current set" button:** an optional macro that always shows the set you're wearing
 - **Works with your action bars:** Blizzard's bars, Bartender4, Dominos, ElvUI, EllesmereUI, DaylightUI and other bars built on LibActionButton
-- **Dual spec:** link a set to your primary or secondary talents, and its button switches your spec first and then equips the set
+- **Dual spec:** link a set to your primary or secondary talents, and its button switches your spec first and then equips the set; a white border marks the sets of your active spec
 - **Combat aware:** a set you click in combat is equipped as soon as combat ends
 - Available in all languages of the WoW Forever client
 
@@ -79,6 +79,9 @@ The link is stored per character by the addon. Switching your spec in the talent
 | Green | You're wearing this set, unchanged |
 | Orange, glowing | You're wearing this set, but your gear differs from it |
 | Red, glowing | You're wearing this set, but some of its items are not in your bags |
+| White | You're not wearing this set, but it is linked to your active talent spec (see [Dual spec](#dual-spec)) |
+
+The border of the set you're wearing always wins. Sets that are neither worn nor linked to your active spec get no border.
 
 The tooltip of a set button lists the changed slots and the click actions. Colors, border thickness and the glow can be changed in the options. Blizzard's own equipment set buttons get the border too (can be turned off).
 

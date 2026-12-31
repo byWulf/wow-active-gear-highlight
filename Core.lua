@@ -20,6 +20,7 @@ ns.DEFAULTS = {
     colorWorn = "ff33dd33",
     colorChanged = "ffff9900",
     colorMissing = "ffff3333",
+    colorActiveSpec = "ffffffff",
 }
 
 -- Location values of C_EquipmentSet.GetItemLocations that are not real item locations.
@@ -61,7 +62,7 @@ function ns.HexToRGB(hex)
     return (r or 255) / 255, (g or 255) / 255, (b or 255) / 255
 end
 
-local STATE_COLOR_KEYS = { worn = "colorWorn", changed = "colorChanged", missing = "colorMissing" }
+local STATE_COLOR_KEYS = { worn = "colorWorn", changed = "colorChanged", missing = "colorMissing", spec = "colorActiveSpec" }
 
 function ns.StateColor(state)
     return ns.HexToRGB(ns.db[STATE_COLOR_KEYS[state] or "colorWorn"])
@@ -234,6 +235,7 @@ function ns.SetSpecLink(setID, group)
     end
     ns.char.specs[setID] = (group == 1 or group == 2) and group or nil
     ns.UpdatePaneSpecBadges()
+    ns.RequestButtonUpdate()
 end
 
 -- Links of sets that were deleted go away, so a new set that gets the same ID doesn't inherit them.
@@ -246,6 +248,12 @@ function ns.CleanSpecLinks()
             ns.char.specs[setID] = nil
         end
     end
+end
+
+-- Whether the set is linked to the talent spec that is active right now.
+function ns.IsActiveSpecSet(setID)
+    local group = ns.SetSpec(setID)
+    return group ~= nil and ns.HasDualSpec() and ns.ActiveSpecGroup() == group
 end
 
 -- The spec group to switch to before equipping the set, or nil when no switch is needed.
@@ -690,6 +698,7 @@ handlers.BAG_UPDATE_DELAYED = ns.RequestRefresh
 local function SpecChanged()
     ns.CheckSpecSwitch()
     ns.UpdatePaneSpecBadges()
+    ns.RequestButtonUpdate()
 end
 handlers.ACTIVE_TALENT_GROUP_CHANGED = SpecChanged
 handlers.PLAYER_SPECIALIZATION_CHANGED = SpecChanged

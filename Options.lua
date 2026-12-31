@@ -60,6 +60,7 @@ function ns.InitOptions()
     Color("colorWorn", L.OPT_COLOR_WORN, L.OPT_COLOR_WORN_TIP)
     Color("colorChanged", L.OPT_COLOR_CHANGED, L.OPT_COLOR_CHANGED_TIP)
     Color("colorMissing", L.OPT_COLOR_MISSING, L.OPT_COLOR_MISSING_TIP)
+    Color("colorActiveSpec", L.OPT_COLOR_SPEC, L.OPT_COLOR_SPEC_TIP)
 
     Settings.RegisterAddOnCategory(category)
     ns.settingsCategory = category

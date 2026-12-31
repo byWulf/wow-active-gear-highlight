@@ -270,6 +270,11 @@ local function LayoutEdges(overlay, button, thickness)
     right:SetWidth(thickness)
 end
 
+-- The worn set's state always wins; "spec" marks a set you're not wearing that is linked to the active talent spec.
+local function ButtonState(setID)
+    return ns.StateOf(setID) or (ns.IsActiveSpecSet(setID) and "spec") or nil
+end
+
 local function ApplyState(button, state)
     local overlay = overlays[button]
     if not state then
@@ -285,7 +290,7 @@ local function ApplyState(button, state)
     for _, edge in ipairs(overlay.edges) do
         edge:SetColorTexture(r, g, b, 1)
     end
-    if ns.db.glow and state ~= "worn" then
+    if ns.db.glow and (state == "changed" or state == "missing") then
         local width, height = button:GetSize()
         overlay.glow:SetSize(width * 1.5, height * 1.5)
         overlay.glow:SetVertexColor(r, g, b)
@@ -321,7 +326,7 @@ function ns.UpdateButtons()
                 bySlot[slot] = setID
             end
             if setID then
-                state = ns.StateOf(setID)
+                state = ButtonState(setID)
             end
         end
         if shownState[button] ~= (state or false) then
